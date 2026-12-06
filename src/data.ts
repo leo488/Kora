@@ -434,8 +434,9 @@ const HERO_REEL: ReelEntry[] = [
   // Tagmi leads on its 3D characters, then cuts to the icon lockup.
   { project: 'Tagmi', frame: 0 },
   { project: 'Tagmi', frame: 2 },
-  // The illustrated pair; the rainbow plate stays on Work.
-  { project: 'Framefest', frame: 0 },
+  // Framefest is parked with the other projects that are not on the home
+  // page (docs/updates/2026-12-06.md). Bring this line back with it.
+  // { project: 'Framefest', frame: 0 },
   { closing: true },
 ]
 
