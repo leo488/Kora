@@ -83,6 +83,7 @@ export function ClientRow({ project, index }: { project: Project; index?: number
               <FilmAfterImage
                 src={project.film.src}
                 delayMs={project.film.afterImageMs}
+                once={project.film.once}
                 still={lead}
                 alt={project.brand}
               />
@@ -120,7 +121,7 @@ export function ClientRow({ project, index }: { project: Project; index?: number
 
 /** The still shows first; once the row is in view the film fades in over it
  *  and loops. Reduced motion keeps the still. */
-export function FilmAfterImage({ src, delayMs, still, alt }: { src: string; delayMs: number; still: ProjectImage; alt: string }) {
+export function FilmAfterImage({ src, delayMs, still, alt, once }: { src: string; delayMs: number; still: ProjectImage; alt: string; once?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -144,9 +145,28 @@ export function FilmAfterImage({ src, delayMs, still, alt }: { src: string; dela
   }, [delayMs])
 
   return (
-    <div ref={box} className={`kora-film-after${playing ? ' is-playing' : ''}`}>
+    <div ref={box} className={`kora-film-after${playing ? ' is-playing' : ''}${once ? ' is-whole' : ''}`}>
       <img src={still.src} srcSet={srcSetFor(still)} sizes="(max-width: 760px) 100vw, 66vw" alt={alt} loading="lazy" draggable={false} />
-      <video ref={video} src={src} muted loop playsInline preload="none" aria-hidden="true" disablePictureInPicture />
+      <video
+        ref={video}
+        src={src}
+        muted
+        loop={!once}
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        disablePictureInPicture
+        onEnded={once ? () => {
+          /* Back to the still, hold, then play the cut again. */
+          setPlaying(false)
+          window.setTimeout(() => {
+            const v = video.current
+            if (!v) return
+            v.currentTime = 0
+            v.play().then(() => setPlaying(true)).catch(() => {})
+          }, delayMs)
+        } : undefined}
+      />
     </div>
   )
 }

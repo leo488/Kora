@@ -50,6 +50,7 @@ export function NxRow({ project }: { project: Project }) {
               <FilmAfterImage
                 src={project.film.src}
                 delayMs={project.film.afterImageMs}
+                once={project.film.once}
                 still={lead}
                 alt={project.brand}
               />

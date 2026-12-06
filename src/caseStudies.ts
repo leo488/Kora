@@ -134,6 +134,8 @@ import ladyPl4800 from './assets/figx/ipaybtc-lady-plantain-4800.jpg'
 import teeBlue from './assets/ipaybtc-tee-blue-1200.jpg'
 import teeClose1200 from './assets/ipaybtc-w-tee-1200.jpg'
 import teeClose2400 from './assets/ipaybtc-w-tee-2400.jpg'
+import rf_launch from './assets/refreeg/refreeg-launch.mp4'
+import rf_launch_poster from './assets/refreeg/refreeg-launch-poster.jpg'
 import rf_logo_1600 from './assets/refreeg/rf-logo-1600.jpg'
 import rf_logo_2800 from './assets/refreeg/rf-logo-2800.jpg'
 import rf_logo_full from './assets/refreeg/rf-logo-full.jpg'
@@ -199,6 +201,8 @@ export interface CaseSlot {
   /** Responsive sources for `src`, as an img srcset. */
   srcSet?: string
   video?: boolean
+  /** A film with its own sound, started muted, with a toggle to hear it. */
+  sound?: boolean
   /** First frame shown while a video loads. */
   poster?: string
   /** Fit the picture to the visible frame instead of the wider flare layer. */
@@ -599,6 +603,14 @@ const RF_FILM: CaseSlot = {
   poster: rf_film_poster,
   video: true,
 }
+const RF_LAUNCH: CaseSlot = {
+  label: 'Refreeg launch film: Ada makes a birthday wishlist and her friends and family chip in',
+  ratio: '16 / 9',
+  src: rf_launch,
+  poster: rf_launch_poster,
+  video: true,
+  sound: true,
+}
 const RF_BEANIE: CaseSlot = { label: 'White beanie with the Refreeg mark on a lime rubber patch', ratio: '5504 / 3072', src: rf_beanie_full, srcSet: set([[rf_beanie_1600, 1600], [rf_beanie_2800, 2800], [rf_beanie_full, 5504]]) }
 const RF_TOTECOPY: CaseSlot = { label: '“Give where you can see.” and the refreeg wordmark on a canvas tote', ratio: '4096 / 4096', src: rf_totecopy_full, srcSet: set([[rf_totecopy_1600, 1600], [rf_totecopy_2800, 2800], [rf_totecopy_full, 4096]]) }
 const RF_LANYARD: CaseSlot = { label: 'Ask Refreeg on a phone hanging from a lanyard', ratio: '4096 / 4096', src: rf_lanyard_full, srcSet: set([[rf_lanyard_1600, 1600], [rf_lanyard_2800, 2800], [rf_lanyard_full, 4096]]) }
@@ -758,38 +770,46 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Refreeg',
     tagline: 'Giving you can see',
     // Copy taken from the Refreeg brand book.
-    summary: 'Giving you can see, from the first naira to the last.',
+    summary: 'Refreeg raised ₦50 million and came to us for a brand and a product that could match it.',
     facts: [
       { label: 'Client', value: 'Refreeg' },
-      { label: 'Services', value: 'Brand identity, Product design, Web app, Campaign' },
+      { label: 'Services', value: 'Brand identity, Brand guide, Web app, Launch campaign' },
       { label: 'Year', value: '2025' },
     ],
     highlights: ['Raised ₦50 million in funding.'],
     sections: [
       {
-        heading: 'Proof, not trust',
+        heading: 'The brief',
         paragraphs: [
-          'Most people who want to help have no way of knowing where their money went. A transfer leaves, a thank-you arrives, and the rest is trust. Refreeg exists to replace that trust with proof.',
-          'Every campaign on Refreeg is verified before it goes live, every gift is receipted, and every release of funds is tied to a spend report the donor can open. Money is held until it is needed and moves only against evidence.',
+          'Refreeg had just raised ₦50 million in funding. The product worked, but its workflow had grown one feature at a time and the brand looked different on every screen.',
+          'They wanted a full refresh: one solid, consistent brand and a product people outside their first circle of users would pick up and trust.',
         ],
       },
       {
-        heading: 'More than giving',
+        heading: 'A brand with personality',
         paragraphs: [
-          'Around giving sit the other ways people take part: petitions that put a cause in front of the people who can act on it, bounties that pay for real work like photography and translation, and EIZA, the reward that comes back to anyone who shows up.',
-          'All of it rests on one idea: that doing good should be as clear as it is generous. Refreeg makes sure everyone who gives can see what their giving did.',
+          'We rebuilt the identity from the mark up. The headlines are set in Recoleta, a soft serif that feels warm and easy to read, and the colours are bright enough to stand out on a crowded feed.',
+          'The symbol is two strokes that bow toward each other: one for the person who gives, one for the person who receives. All of it is written down in a brand guide, so the team and their partners use it the same way every time.',
         ],
       },
       {
-        heading: 'The mark',
+        heading: 'The web app',
         paragraphs: [
-          'The Refreeg symbol is two strokes that bow toward each other and meet at the centre. One is the person who gives, the other is the person who receives.',
-          'The gap between them never closes. That space is where the receipt lives: the proof that travels from one side to the other.',
+          'We redesigned the product workflow around the way people give: start a campaign or a wishlist, share it, and watch the money come in.',
+          'Giving on Refreeg runs on blockchain, so every gift is secure and on record. Most people will never think about that part. They just see where their money went.',
+        ],
+      },
+      {
+        heading: 'The launch',
+        paragraphs: [
+          'Then we made the campaign that introduced the new app. The film follows Ada as she builds a birthday wishlist and her friends and family chip in, one name and one amount at a time.',
         ],
       },
     ],
-    hero: RF_BILLBOARD,
+    hero: RF_LAUNCH,
     gallery: [
+      /* Only the launch film for now; the plates come back later.
+      { kind: 'full', slot: RF_BILLBOARD },
       { kind: 'full', slot: RF_LOGO, inset: true },
       { kind: 'pair', slots: [RF_ICON, RF_CARD], inset: true },
       { kind: 'full', slot: RF_WEB },
@@ -804,9 +824,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       { kind: 'full', slot: RF_POSTERS },
       { kind: 'full', slot: RF_FAMILY, inset: true },
       { kind: 'full', slot: RF_TYPE },
-      { kind: 'full', slot: RF_FILM, inset: true },
       { kind: 'full', slot: RF_BEANIE, inset: true },
       { kind: 'pair', slots: [RF_TOTECOPY, RF_LANYARD], inset: true },
+      */
     ],
     next: 'Tagmi',
   },
@@ -847,7 +867,7 @@ export function caseStudyFor(slug: string | undefined) {
 
 /** The case study link for a project, if it has one. */
 /** Case studies that are out. Every other project shows a "coming" note. */
-const PUBLISHED = new Set(['ipaybtc'])
+const PUBLISHED = new Set(['ipaybtc', 'refreeg'])
 
 
 /** When the unpublished case studies are due. */
@@ -861,3 +881,7 @@ export function caseLinkFor(projectName: string) {
 /* Parked iPayBTC slots (cut from the running order, kept for the ideas
    inbox). Exported so the build keeps them without placing them on the page. */
 export const IPAY_PARKED = { IPAY_TYPE, IPAY_CN_POSTER, IPAY_TYPE_REEL, IPAY_ONBOARD_PHONE, IPAY_MERCH, IPAY_WRAP, FX21, FX30, IPAY_CAP, IPAY_TOTE, wrap1200, wrap2400, IPAY_BILLBOARD, IPAY_LOGO_NAVY, IPAY_ONBOARD, IPAY_TEE_CLOSE, IPAY_LANYARD, IPAY_POSTER_BORDER, IPAY_PHONE, IPAY_KEYPAD, IPAY_POLE, IPAY_PHONES, IPAY_LAPTOP, FX05, FX07, FX20, FX22, FX23, FX24, FX26, FX27, FX28, FX31, FX32, FX33, IPAY_SOCIAL, IPAY_WALL, IPAY_ICONS, IPAY_COIN, IPAY_WALLPOSTER, IPAY_POSTER_TEA, IPAY_POSTER_SPEND }
+
+/* Parked Refreeg plates (the case study shows only the launch film for now).
+   Exported so the build keeps them without placing them on the page. */
+export const RF_PARKED = { RF_BILLBOARD, RF_LOGO, RF_ICON, RF_CARD, RF_WEB, RF_FOLDERS, RF_RECEIPT, RF_TABLET, RF_SUBWAY, RF_SOCIAL, RF_LUNCH, RF_POCKET, RF_SCOOTER, RF_GROCERIES, RF_PLEDGE, RF_TOTE, RF_POSTERS, RF_FAMILY, RF_TYPE, RF_FILM, RF_BEANIE, RF_TOTECOPY, RF_LANYARD }

@@ -5452,3 +5452,77 @@
 /* Poster, Nov 20 (4): static light blue ground, deep yellow coins. */
 .kora-case-frame > .kora-cnposter-bg { animation: none; background: #8cc4ee; }
 .kora-cnposter-ills { animation: none; --c-ink: #050e7f; --c-blue: #0a31f5; --c-yellow: #ffd84a; }
+
+/* The bar's two lines take turns: each rises in, holds, then drops out. */
+.kora-wip-bar {
+  overflow: hidden;
+}
+.kora-wip-msg {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+  animation: kora-wip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kora-wip-msg.is-leaving {
+  animation: kora-wip-out 0.45s cubic-bezier(0.64, 0, 0.78, 0) both;
+}
+.kora-wip-msg strong {
+  font-weight: 700;
+}
+.kora-wip-logo {
+  height: 13px;
+  width: auto;
+  margin-right: 4px;
+  filter: brightness(0);
+}
+@keyframes kora-wip-in {
+  from { transform: translateY(120%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes kora-wip-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kora-wip-msg,
+  .kora-wip-msg.is-leaving {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .kora-wip-extra {
+    display: none;
+  }
+}
+
+/* Sound toggle on a case study film. */
+.kora-sound-toggle {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.72);
+  color: #fff;
+  font: 500 13px/1 inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease;
+}
+.kora-sound-toggle:hover { background: rgba(10, 10, 10, 0.9); }
+.kora-sound-toggle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.kora-sound-toggle svg path:first-child { stroke: none; }
+
+/* A film cut kept whole in its row: shown edge to edge at 16:9 on the page
+   ground instead of cropped (and so enlarged) to fill the 4:3 frame. */
+.kora-film-after.is-whole video {
+  object-fit: contain;
+  background: var(--bg, #0a0a0a);
+}
