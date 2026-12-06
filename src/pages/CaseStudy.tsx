@@ -222,7 +222,7 @@ export function Plate({ slot, eager = false, inset = false, wide = false, gapAft
              reach, so nothing is cropped at rest. */
           <div className="kora-case-frame">{slot.video ? (
             <>
-              <video src={slot.src} poster={slot.poster} muted loop autoPlay playsInline aria-label={slot.label} />
+              {slot.sound ? <SoundFilm src={slot.src} poster={slot.poster} label={slot.label} /> : <video src={slot.src} poster={slot.poster} muted loop autoPlay playsInline aria-label={slot.label} />}
               {slot.screen && <ScreenOverlay screen={slot.screen} />}
               {slot.top && <img className="kora-case-top" src={slot.top} alt="" aria-hidden />}
               {slot.overlay === 'ipaybtc-card' && (
@@ -330,3 +330,26 @@ function ScreenThen({ screen, then }: { screen: PhoneScreen; then: Array<{ src: 
 
 /* Kept for when the coins come back. */
 export const PARKED_COINS = [ilCoinFan, ilStacks]
+
+/** A film that starts muted (browsers only autoplay silent video) with a
+    small button to bring the sound in. */
+function SoundFilm({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [muted, setMuted] = useState(true)
+  const toggle = () => {
+    const v = ref.current
+    if (!v) return
+    v.muted = !muted
+    if (!v.muted && v.paused) v.play().catch(() => {})
+    setMuted(v.muted)
+  }
+  return (
+    <>
+      <video ref={ref} src={src} poster={poster} muted loop autoPlay playsInline aria-label={label} />
+      <button type="button" className="kora-sound-toggle" onClick={toggle} aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />{muted ? <path d="M16 9l5 6M21 9l-5 6" /> : <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />}</svg>
+        <span>{muted ? 'Sound on' : 'Sound off'}</span>
+      </button>
+    </>
+  )
+}
