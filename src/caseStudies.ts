@@ -135,6 +135,8 @@ import teeBlue from './assets/ipaybtc-tee-blue-1200.jpg'
 import teeClose1200 from './assets/ipaybtc-w-tee-1200.jpg'
 import teeClose2400 from './assets/ipaybtc-w-tee-2400.jpg'
 import rf_launch from './assets/refreeg/refreeg-launch.mp4'
+import gd_promo from './assets/giddgo/giddgo-promo.mp4'
+import gd_poster from './assets/giddgo/giddgo-app-2000.jpg'
 import rf_launch_poster from './assets/refreeg/refreeg-launch-poster.jpg'
 import rf_logo_1600 from './assets/refreeg/rf-logo-1600.jpg'
 import rf_logo_2800 from './assets/refreeg/rf-logo-2800.jpg'
@@ -611,6 +613,13 @@ const RF_LAUNCH: CaseSlot = {
   video: true,
   sound: true,
 }
+const GD_PROMO: CaseSlot = {
+  label: 'Giddgo promo film: ordering, live tracking, rating the rider and the admin console',
+  ratio: '16 / 9',
+  src: gd_promo,
+  poster: gd_poster,
+  video: true,
+}
 const RF_BEANIE: CaseSlot = { label: 'White beanie with the Refreeg mark on a lime rubber patch', ratio: '5504 / 3072', src: rf_beanie_full, srcSet: set([[rf_beanie_1600, 1600], [rf_beanie_2800, 2800], [rf_beanie_full, 5504]]) }
 const RF_TOTECOPY: CaseSlot = { label: '“Give where you can see.” and the refreeg wordmark on a canvas tote', ratio: '4096 / 4096', src: rf_totecopy_full, srcSet: set([[rf_totecopy_1600, 1600], [rf_totecopy_2800, 2800], [rf_totecopy_full, 4096]]) }
 const RF_LANYARD: CaseSlot = { label: 'Ask Refreeg on a phone hanging from a lanyard', ratio: '4096 / 4096', src: rf_lanyard_full, srcSet: set([[rf_lanyard_1600, 1600], [rf_lanyard_2800, 2800], [rf_lanyard_full, 4096]]) }
@@ -828,6 +837,42 @@ export const CASE_STUDIES: CaseStudy[] = [
       { kind: 'pair', slots: [RF_TOTECOPY, RF_LANYARD], inset: true },
       */
     ],
+    next: 'Giddgo',
+  },
+  {
+    slug: 'giddgo',
+    title: 'Giddgo',
+    tagline: 'Local delivery, built for the place it serves',
+    summary: 'Giddgo is a logistics platform for one region of Nigeria, built around the needs of the people who live there. We designed the product and the film that introduces it.',
+    facts: [
+      { label: 'Client', value: 'Giddgo' },
+      { label: 'Industry', value: 'Logistics' },
+      { label: 'Services', value: 'Product design, Web app, Motion' },
+      { label: 'Year', value: '2026' },
+    ],
+    highlights: [],
+    sections: [
+      {
+        heading: 'The brief',
+        paragraphs: [
+          'Giddgo delivers food, groceries and parcels in one part of Nigeria. The big delivery apps are built for every city at once. Giddgo is built for one place and the way it works.',
+        ],
+      },
+      {
+        heading: 'The product',
+        paragraphs: [
+          'We designed the product. A customer orders, follows the rider from the restaurant to the door, then rates the delivery. Behind it, the admin console shows every order, rider and merchant on one board.',
+        ],
+      },
+      {
+        heading: 'The film',
+        paragraphs: [
+          'The promo film walks through a single order, from the first tap to the rider at the door.',
+        ],
+      },
+    ],
+    hero: GD_PROMO,
+    gallery: [],
     next: 'Tagmi',
   },
   {
@@ -867,7 +912,7 @@ export function caseStudyFor(slug: string | undefined) {
 
 /** The case study link for a project, if it has one. */
 /** Case studies that are out. Every other project shows a "coming" note. */
-const PUBLISHED = new Set(['ipaybtc', 'refreeg'])
+const PUBLISHED = new Set(['ipaybtc', 'refreeg', 'giddgo'])
 
 
 /** When the unpublished case studies are due. */

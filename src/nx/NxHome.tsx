@@ -19,7 +19,7 @@ import { NxWorkList } from './NxWorkList'
    services as an accordion, happenings, the newsletter. Every section keeps
    the same split: a small label on the left half, the content on the right. */
 
-export const FEATURED = ['Ipaybtc', 'Refreeg', '3Projects', 'Tagmi']
+export const FEATURED = ['Ipaybtc', 'Refreeg', 'Giddgo', '3Projects', 'Tagmi']
 
 export function NxHome() {
   return (
