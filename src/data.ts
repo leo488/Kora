@@ -170,6 +170,11 @@ import framefest022000 from './assets/framefest-02-2000.jpg'
 import framefest023000 from './assets/framefest-02-3000.jpg'
 import refreegFilm from './assets/refreeg/refreeg-launch-thumb.mp4'
 import refreegFilmPoster from './assets/refreeg/refreeg-ai-loop-poster.jpg'
+import giddgoFilm from './assets/giddgo/giddgo-promo.mp4'
+import giddgoApp1200 from './assets/giddgo/giddgo-app-1200.jpg'
+import giddgoApp2000 from './assets/giddgo/giddgo-app-2000.jpg'
+import giddgoLogo1200 from './assets/giddgo/giddgo-logo-1200.jpg'
+import giddgoLogo2000 from './assets/giddgo/giddgo-logo-2000.jpg'
 import refreeg011200 from './assets/refreeg-01-1200.jpg'
 import refreeg012000 from './assets/refreeg-01-2000.jpg'
 import refreeg013000 from './assets/refreeg-01-3000.jpg'
@@ -301,6 +306,20 @@ export const PROJECTS: Project[] = [
     statNote: 'Raised in funding',
     film: { src: refreegFilm, poster: frame([[refreegFilmPoster, 1600]]), durationMs: 11400, afterImageMs: 2400, once: true },
     images: [FRAMES.refreeg01, FRAMES.refreeg02, FRAMES.refreeg03],
+  },
+  {
+    name: 'Giddgo',
+    brand: 'Giddgo',
+    category: 'Logistics',
+    year: '2026',
+    headline: 'Giddgo — Local delivery, built for the place it serves',
+    stat: '—',
+    // The promo film loops as the thumbnail; it opens on the app's home screen.
+    film: { src: giddgoFilm, poster: frame([[giddgoApp1200, 1200], [giddgoApp2000, 2000]]), durationMs: 17700 },
+    images: [
+      frame([[giddgoApp1200, 1200], [giddgoApp2000, 2000]]),
+      frame([[giddgoLogo1200, 1200], [giddgoLogo2000, 2000]]),
+    ],
   },
   {
     name: 'Escro',
