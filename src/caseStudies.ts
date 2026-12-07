@@ -134,10 +134,10 @@ import ladyPl4800 from './assets/figx/ipaybtc-lady-plantain-4800.jpg'
 import teeBlue from './assets/ipaybtc-tee-blue-1200.jpg'
 import teeClose1200 from './assets/ipaybtc-w-tee-1200.jpg'
 import teeClose2400 from './assets/ipaybtc-w-tee-2400.jpg'
-import rf_launch from './assets/refreeg/refreeg-launch.mp4'
+import rf_launch from './assets/refreeg/refreeg-brand-film.mp4'
 import gd_promo from './assets/giddgo/giddgo-promo.mp4'
 import gd_poster from './assets/giddgo/giddgo-app-2000.jpg'
-import rf_launch_poster from './assets/refreeg/refreeg-launch-poster.jpg'
+import rf_launch_poster from './assets/refreeg/refreeg-brand-film-poster.jpg'
 import rf_logo_1600 from './assets/refreeg/rf-logo-1600.jpg'
 import rf_logo_2800 from './assets/refreeg/rf-logo-2800.jpg'
 import rf_logo_full from './assets/refreeg/rf-logo-full.jpg'
@@ -606,7 +606,7 @@ const RF_FILM: CaseSlot = {
   video: true,
 }
 const RF_LAUNCH: CaseSlot = {
-  label: 'Refreeg launch film: Ada makes a birthday wishlist and her friends and family chip in',
+  label: 'The new Refreeg brand book, page by page: the logo, the wordmark, type and colour',
   ratio: '16 / 9',
   src: rf_launch,
   poster: rf_launch_poster,
@@ -811,7 +811,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         heading: 'The launch',
         paragraphs: [
-          'Then we made the campaign that introduced the new app. The film follows Ada as she builds a birthday wishlist and her friends and family chip in, one name and one amount at a time.',
+          'Then we made the launch campaign for the new app: a film of Ada building a birthday wishlist as her friends and family chip in, one name and one amount at a time.',
         ],
       },
     ],
