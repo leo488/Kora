@@ -304,7 +304,7 @@ export const PROJECTS: Project[] = [
     headline: 'Refreeg — Giving, made direct',
     stat: '₦50 million',
     statNote: 'Raised in funding',
-    film: { src: refreegFilm, poster: frame([[refreegFilmPoster, 1600]]), durationMs: 11400, afterImageMs: 2400, once: true },
+    film: { src: refreegFilm, poster: frame([[refreegFilmPoster, 1600]]), durationMs: 13300, afterImageMs: 2400, once: true },
     images: [FRAMES.refreeg01, FRAMES.refreeg02, FRAMES.refreeg03],
   },
   {
