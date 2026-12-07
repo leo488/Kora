@@ -1,0 +1,305 @@
+/* Refreeg case study plates. Brand: docs/brands/refreeg/STYLE.md */
+
+@font-face { font-family: 'Recoleta'; src: url('../../assets/fonts/Recoleta-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Recoleta'; src: url('../../assets/fonts/Recoleta-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+.rfb {
+  --rf-blue: #0a3cb5;
+  --rf-ink: #0e1b14;
+  --rf-forest: #0b5d3b;
+  --rf-lime: #cff454;
+  --rf-gold: #f4c95d;
+  --rf-canvas: #f0eee9;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+.rf-recoleta { font-family: 'Recoleta', Georgia, serif; }
+.rf-geist { font-family: 'Geist', system-ui, sans-serif; }
+
+/* ---- Logo on blue ---- */
+.rf-logo { background: var(--rf-blue); color: #fff; display: grid; place-items: center; }
+.rf-logo-lockup { position: relative; width: 46cqw; }
+.rf-logo-lockup > span { display: block; }
+.rf-logo-lockup svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rf-logo-lockup sup {
+  position: absolute;
+  left: 100.6%;
+  top: -1%;
+  font: 400 1.45cqw/1 'Recoleta', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+.rf-logo .rf-mk { transform-box: fill-box; transform-origin: center; }
+.rf-logo .rf-wd { clip-path: inset(0 0 0 0); }
+.rf-logo:not(.is-on) .rf-mk { opacity: 0; transform: scale(0.7); }
+.rf-logo:not(.is-on) .rf-wd { clip-path: inset(0 100% 0 0); }
+.rf-logo:not(.is-on) sup { opacity: 0; }
+.rf-logo .rf-mk { transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.rf-logo .rf-wd { transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s; }
+.rf-logo sup { transition: opacity 0.5s ease 1.2s; }
+
+/* ---- Warm gradient (from the brand film's colour page) ---- */
+.rf-warm {
+  background:
+    radial-gradient(70% 39% at 55% -5%, rgba(108, 138, 211, 0.35) 0%, rgba(108, 138, 211, 0) 70%),
+    radial-gradient(43% 48% at 14% 22%, rgba(255, 215, 178, 0.65) 0%, rgba(255, 215, 178, 0) 70%),
+    radial-gradient(47% 48% at 86% 82%, rgba(228, 245, 154, 0.7) 0%, rgba(228, 245, 154, 0) 70%),
+    radial-gradient(57% 65% at 50% 55%, rgba(255, 227, 168, 0.8) 0%, rgba(255, 227, 168, 0) 70%),
+    radial-gradient(51% 57% at 72% 30%, rgba(244, 201, 93, 0.75) 0%, rgba(244, 201, 93, 0) 70%),
+    radial-gradient(47% 52% at 22% 78%, rgba(247, 160, 114, 0.7) 0%, rgba(247, 160, 114, 0) 70%),
+    #fbf4dd;
+}
+
+/* ---- Mark on the warm gradient (portrait) ---- */
+.rf-markwarm { display: grid; place-items: center; }
+.rf-markwarm-mark { width: 62cqw; color: var(--rf-blue); position: relative; }
+.rf-markwarm-mark svg { display: block; width: 100%; height: auto; }
+.rf-markwarm sup {
+  position: absolute;
+  left: calc(50% + 33cqw);
+  top: calc(50% - 21cqw);
+  font: 400 3.4cqw/1 'Recoleta', Georgia, serif;
+  color: #000;
+}
+
+/* ---- Type ---- */
+.rf-type { display: grid; grid-template-columns: 1fr 1fr; }
+.rf-type-half {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.9s ease, color 0.9s ease;
+}
+.rf-type-aa { font-size: 22cqw; line-height: 1; letter-spacing: -0.02em; }
+.rf-type-aa.rf-recoleta { letter-spacing: -0.03em; }
+.rf-type-top,
+.rf-type-bottom {
+  position: absolute;
+  left: 4cqw;
+  font-size: 1.6cqw;
+  letter-spacing: 0.01em;
+}
+.rf-type-top { top: 3.6cqw; }
+.rf-type-bottom { bottom: 3.6cqw; opacity: 0.72; }
+
+/* ---- Palette: stacked bars, one opens downward ---- */
+.rf-palette { display: flex; flex-direction: column; background: var(--rf-ink); }
+.rf-bar {
+  flex: 0 0 7.5%;
+  position: relative;
+  transition: flex-grow 0.9s cubic-bezier(0.65, 0, 0.35, 1), flex-basis 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.rf-bar.is-open { flex: 1 1 auto; }
+.rf-bar-label {
+  position: absolute;
+  inset: 4cqh 4cqw auto;
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  font-size: 2.6cqw;
+  opacity: 0;
+  transform: translateY(1.5cqh);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rf-bar-label small { font-size: 1.5cqw; opacity: 0.7; margin-right: auto; }
+.rf-bar.is-open .rf-bar-label { opacity: 1; transform: none; transition-delay: 0.45s; }
+
+/* ---- Gradients taking turns ---- */
+.rf-gradient { background: #0f2560; }
+.rf-grad {
+  position: absolute;
+  inset: -6%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  animation: rf-drift 9s ease-in-out infinite alternate;
+}
+.rf-grad.is-on { opacity: 1; }
+.rf-grad-blue {
+  background:
+    radial-gradient(120% 40% at 30% 58%, rgba(10, 60, 181, 0.9) 0%, rgba(10, 60, 181, 0) 60%),
+    linear-gradient(180deg, #0f2560 0%, #0b2f8f 18%, #0a3cb5 40%, #3d64cf 56%, #9db1f0 70%, #d3ddf2 84%, #cff454 100%);
+}
+@keyframes rf-drift {
+  from { transform: translate(-2%, 1%) scale(1.02); }
+  to { transform: translate(2%, -1.5%) scale(1.08); }
+}
+
+/* ---- Icons: sticker → outline → sidebar ---- */
+.rf-icons { background: #e4e3de; }
+.rf-icons-panel {
+  position: absolute;
+  left: 29%;
+  top: 13%;
+  width: 42%;
+  height: 74%;
+  border-radius: 2cqw;
+  background: #fff;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rf-icons.is-system .rf-icons-panel { opacity: 1; transform: none; transition-delay: 0.1s; }
+
+.rf-ic {
+  --x: calc(18% + var(--k) * 16%);
+  --y: 50%;
+  --s: 13cqw;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--k) * 60ms),
+    top 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--k) * 60ms),
+    width 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--k) * 60ms);
+}
+.rf-icons.is-system .rf-ic { --x: 37%; --y: calc(25% + var(--k) * 12.5%); --s: 4.2cqw; }
+.rf-ic-move { width: 100%; height: 100%; }
+.rf-ic svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.rf-ic-edge { stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; transition: stroke-width 0.6s ease, fill-opacity 0.6s ease, stroke-opacity 0.6s ease; }
+.rf-ic-ink { fill: none; stroke: var(--rf-ink); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width 0.6s ease; }
+.rf-ic-detail { fill: none; stroke: var(--rf-ink); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.4s ease; }
+.rf-ic-detail .rf-ic-dot { fill: var(--rf-ink); stroke: none; }
+
+.rf-icons:not(.is-sticker) .rf-ic-edge { stroke-width: 0; fill-opacity: 0; stroke-opacity: 0; }
+.rf-icons:not(.is-sticker) .rf-ic-detail { opacity: 0; }
+.rf-icons.is-outline .rf-ic-ink { stroke-width: 5.4; }
+.rf-icons.is-system .rf-ic-ink { stroke-width: 7.5; }
+
+.rf-ic-label {
+  position: absolute;
+  left: calc(100% + 1.6cqw);
+  top: 50%;
+  transform: translate(-0.6cqw, -50%);
+  white-space: nowrap;
+  font-size: 1.9cqw;
+  color: var(--rf-ink);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+.rf-icons.is-system .rf-ic-label { opacity: 1; transform: translate(0, -50%); transition-delay: calc(0.7s + var(--k) * 70ms); }
+
+/* Each sticker has its own character. */
+.rf-icons.is-sticker .rf-ic-heart .rf-ic-move { animation: rf-beat 1.4s ease-in-out infinite; }
+.rf-icons.is-sticker .rf-ic-flag .rf-ic-move { animation: rf-wave 1.6s ease-in-out infinite; transform-origin: 26% 86%; }
+.rf-icons.is-sticker .rf-ic-trophy .rf-ic-move { animation: rf-hop 1.2s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+.rf-icons.is-sticker .rf-ic-wallet .rf-ic-move { animation: rf-wiggle 1.8s ease-in-out infinite; }
+.rf-icons.is-sticker .rf-ic-pencil .rf-ic-move { animation: rf-write 1.5s ease-in-out infinite; transform-origin: 20% 80%; }
+
+@keyframes rf-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(0.98); } 45% { transform: scale(1.07); } }
+@keyframes rf-wave { 0%, 100% { transform: rotate(-4deg) skewY(0); } 50% { transform: rotate(5deg) skewY(-3deg); } }
+@keyframes rf-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-14%) scale(0.97, 1.04); } 55% { transform: translateY(0) scale(1.06, 0.94); } 70% { transform: translateY(0) scale(1, 1); } }
+@keyframes rf-wiggle { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-8deg); } 80% { transform: rotate(7deg); } 90% { transform: rotate(-4deg); } }
+@keyframes rf-write { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(3%, -2%) rotate(-6deg); } 50% { transform: translate(6%, 0) rotate(2deg); } 75% { transform: translate(3%, 2%) rotate(-3deg); } }
+
+/* ---- Caption on a film ---- */
+.rf-caption {
+  position: absolute;
+  left: 4.5%;
+  bottom: 6%;
+  z-index: 2;
+  margin: 0;
+  font: 400 clamp(28px, 6.2vw, 112px)/1 'Recoleta', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.18);
+}
+.rf-caption-shade {
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 27, 20, 0) 0%, rgba(14, 27, 20, 0.38) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfb *, .rfb { animation: none !important; transition: none !important; }
+}
+
+/* ---- Artwork centred on blue ---- */
+.rf-onblue { background: var(--rf-blue); display: grid; place-items: center; }
+.rf-onblue img {
+  width: 78cqw;
+  height: auto;
+  display: block;
+  border-radius: 0.6cqw;
+  transform: translateY(4cqh) scale(0.97);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+.rf-onblue.is-on img { transform: none; opacity: 1; }
+
+/* ---- Hand and phone, tall, on the warm gradient ---- */
+.rf-hand { display: grid; place-items: center; }
+.rf-hand-stage { position: relative; height: 100%; aspect-ratio: 2000 / 2500; }
+.rf-hand-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
+/* The screen, measured from the photo: x 704–1226, y 390–1448 of 2000 × 2500. */
+.rf-screen {
+  position: absolute;
+  left: 35.2%;
+  top: 15.6%;
+  width: 26.1%;
+  height: 42.32%;
+  border-radius: 9% / 4.4%;
+  overflow: hidden;
+  background: #fff;
+  container-type: size;
+  color: var(--rf-ink);
+  font-family: 'Geist', system-ui, sans-serif;
+}
+.rf-screen-notch {
+  position: absolute;
+  left: 23.4%;
+  top: 0;
+  width: 50.6%;
+  height: 4%;
+  background: #111;
+  border-radius: 0 0 6cqw 6cqw;
+}
+.rf-screen-bar { height: 7%; display: flex; align-items: center; padding: 0 9cqw; font-size: 4.2cqw; font-weight: 500; }
+.rf-screen-body { padding: 2cqw 7cqw 0; }
+.rf-s-kicker { margin: 2cqh 0 0; font-size: 3.6cqw; letter-spacing: 0.08em; text-transform: uppercase; color: #6e7672; }
+.rf-screen h4 { margin: 0.6cqh 0 2cqh; font-weight: 400; font-size: 10cqw; line-height: 1; letter-spacing: -0.02em; }
+.rf-s-card { display: flex; gap: 4cqw; align-items: center; padding: 3.5cqw; border-radius: 4cqw; background: var(--rf-canvas); }
+.rf-s-car { width: 18cqw; aspect-ratio: 1; border-radius: 3cqw; background: var(--rf-blue); }
+.rf-s-card b { display: block; font-size: 4.6cqw; font-weight: 500; }
+.rf-s-card small { font-size: 3.6cqw; color: #6e7672; }
+.rf-s-raised { margin: 2.5cqh 0 1cqh; font-size: 12cqw; line-height: 1; letter-spacing: -0.02em; color: var(--rf-blue); }
+.rf-s-track { height: 1.4cqh; border-radius: 99px; background: #e6e5e0; overflow: hidden; }
+.rf-s-track i { display: block; height: 100%; background: var(--rf-blue); border-radius: inherit; transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.rf-s-list { list-style: none; margin: 2cqh 0 0; padding: 0; max-height: 34cqh; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.rf-s-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3cqw;
+  padding: 1.1cqh 0;
+  border-bottom: 1px solid #ecebe6;
+  font-size: 4cqw;
+  opacity: 0;
+  transform: translateY(1.5cqh);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rf-s-list li.is-in { opacity: 1; transform: none; }
+.rf-s-list b { font-weight: 500; }
+.rf-s-av { width: 8cqw; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--rf-lime); font-size: 3.6cqw; font-weight: 500; }
+.rf-screen-cta {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 4cqh;
+  height: 7cqh;
+  border-radius: 4cqw;
+  display: grid;
+  place-items: center;
+  background: var(--rf-blue);
+  color: #fff;
+  font-size: 4.6cqw;
+  font-weight: 600;
+}

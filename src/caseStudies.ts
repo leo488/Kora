@@ -134,6 +134,24 @@ import ladyPl4800 from './assets/figx/ipaybtc-lady-plantain-4800.jpg'
 import teeBlue from './assets/ipaybtc-tee-blue-1200.jpg'
 import teeClose1200 from './assets/ipaybtc-w-tee-1200.jpg'
 import teeClose2400 from './assets/ipaybtc-w-tee-2400.jpg'
+import rf_friends from './assets/refreeg/cs/rf-friends.mp4'
+import rf_friends_poster from './assets/refreeg/cs/rf-friends-poster.jpg'
+import rf_lanyard_phone from './assets/refreeg/cs/rf-lanyard-phone.mp4'
+import rf_lanyard_phone_poster from './assets/refreeg/cs/rf-lanyard-phone-poster.jpg'
+import rf_bed_1600 from './assets/refreeg/cs/rf-bed-1600.jpg'
+import rf_bed_full from './assets/refreeg/cs/rf-bed-2752.jpg'
+import rf_hat_1600 from './assets/refreeg/cs/rf-beanie-hat-1600.jpg'
+import rf_hat_full from './assets/refreeg/cs/rf-beanie-hat-1856.jpg'
+import rf_street_1600 from './assets/refreeg/cs/rf-billboard-street-1600.jpg'
+import rf_street_full from './assets/refreeg/cs/rf-billboard-street-1856.jpg'
+import rf_banner_1600 from './assets/refreeg/cs/rf-banner-grey-1600.jpg'
+import rf_banner_full from './assets/refreeg/cs/rf-banner-grey-2684.jpg'
+import rf_hand_1200 from './assets/refreeg/cs/rf-hand-phone-1200.jpg'
+import rf_hand_full from './assets/refreeg/cs/rf-hand-phone-2000.jpg'
+import rf_main_film from './assets/refreeg/cs/rf-launch-main.mp4'
+import rf_main_film_poster from './assets/refreeg/cs/rf-launch-main-poster.jpg'
+import rf_ui_1600 from './assets/refreeg/cs/rf-ui-buttons-1600.jpg'
+import rf_ui_2800 from './assets/refreeg/cs/rf-ui-buttons-2800.jpg'
 import rf_launch from './assets/refreeg/refreeg-brand-film.mp4'
 import gd_promo from './assets/giddgo/giddgo-promo.mp4'
 import gd_poster from './assets/giddgo/giddgo-app-2000.jpg'
@@ -205,6 +223,8 @@ export interface CaseSlot {
   video?: boolean
   /** A film with its own sound, started muted, with a toggle to hear it. */
   sound?: boolean
+  /** A line set over a film in the client's display face. */
+  caption?: string
   /** First frame shown while a video loads. */
   poster?: string
   /** Fit the picture to the visible frame instead of the wider flare layer. */
@@ -242,6 +262,14 @@ export interface CaseSlot {
     | 'ipaybtc-poster-spend'
     | 'ipaybtc-merch-reel'
     | 'ipaybtc-website'
+    | 'rf-logo'
+    | 'rf-type'
+    | 'rf-palette'
+    | 'rf-gradient'
+    | 'rf-markwarm'
+    | 'rf-icons'
+    | 'rf-onblue'
+    | 'rf-hand'
   /** Pictures cut to, one after another, once the live screen has played. */
   then?: Array<{ src: string; label: string }>
   /** Frames for the merch reel, shown whole, one after another. */
@@ -620,6 +648,23 @@ const GD_PROMO: CaseSlot = {
   poster: gd_poster,
   video: true,
 }
+/* Refreeg case study, Dec 2026 layout: logo, film, type, colour, then the
+   brand in use. Portraits always sit in pairs. */
+const RF_HERO_LOGO: CaseSlot = { label: 'The Refreeg logo, white on Refreeg Blue', ratio: '16 / 9', art: 'rf-logo' }
+const RF_PEOPLE: CaseSlot = { label: 'Friends laughing together outdoors: Powered by people.', ratio: '16 / 9', src: rf_friends, poster: rf_friends_poster, video: true, caption: 'Powered by people.' }
+const RF_TYPEFACES: CaseSlot = { label: 'Recoleta and Geist', ratio: '16 / 9', art: 'rf-type' }
+const RF_PALETTE: CaseSlot = { label: 'The Refreeg colour palette', ratio: '16 / 9', art: 'rf-palette' }
+const RF_GRADIENTS: CaseSlot = { label: 'The Refreeg gradients', ratio: '16 / 9', art: 'rf-gradient' }
+const RF_LANYARD_PHONE: CaseSlot = { label: 'A phone on a lanyard showing the Refreeg logo', ratio: '4 / 5', src: rf_lanyard_phone, poster: rf_lanyard_phone_poster, video: true }
+const RF_HAT: CaseSlot = { label: 'Blue beanie with the Refreeg mark on a white patch', ratio: '4 / 5', src: rf_hat_full, srcSet: set([[rf_hat_1600, 1600], [rf_hat_full, 1856]]) }
+const RF_BED: CaseSlot = { label: 'A young woman on her bed with headphones, scrolling Refreeg on her phone', ratio: '2752 / 1536', src: rf_bed_full, srcSet: set([[rf_bed_1600, 1600], [rf_bed_full, 2752]]) }
+const RF_STREET: CaseSlot = { label: '“Give where you can see.” Refreeg billboard over a city street', ratio: '4 / 5', src: rf_street_full, srcSet: set([[rf_street_1600, 1600], [rf_street_full, 1856]]) }
+const RF_MARK_WARM: CaseSlot = { label: 'The Refreeg mark on the warm gradient', ratio: '4 / 5', art: 'rf-markwarm' }
+const RF_UI: CaseSlot = { label: 'Refreeg buttons and actions from the product design system', ratio: '5616 / 2798', src: rf_ui_2800, srcSet: set([[rf_ui_1600, 1600], [rf_ui_2800, 2800]]) }
+const RF_BANNER: CaseSlot = { label: '“Give where you can see.” Refreeg banner with the title-case logo', ratio: '16 / 9', art: 'rf-onblue', src: rf_banner_full, srcSet: set([[rf_banner_1600, 1600], [rf_banner_full, 2684]]) }
+const RF_HAND: CaseSlot = { label: 'A hand with bright nails holding a phone with a live Refreeg wishlist', ratio: '5 / 4', art: 'rf-hand', src: rf_hand_full, srcSet: set([[rf_hand_1200, 1200], [rf_hand_full, 2000]]) }
+const RF_MAIN_FILM: CaseSlot = { label: 'Refreeg launch film: Ada makes a birthday wishlist and her friends and family chip in', ratio: '16 / 9', src: rf_main_film, poster: rf_main_film_poster, video: true, sound: true }
+const RF_ICONS: CaseSlot = { label: 'Refreeg product icons', ratio: '16 / 9', art: 'rf-icons' }
 const RF_BEANIE: CaseSlot = { label: 'White beanie with the Refreeg mark on a lime rubber patch', ratio: '5504 / 3072', src: rf_beanie_full, srcSet: set([[rf_beanie_1600, 1600], [rf_beanie_2800, 2800], [rf_beanie_full, 5504]]) }
 const RF_TOTECOPY: CaseSlot = { label: '“Give where you can see.” and the refreeg wordmark on a canvas tote', ratio: '4096 / 4096', src: rf_totecopy_full, srcSet: set([[rf_totecopy_1600, 1600], [rf_totecopy_2800, 2800], [rf_totecopy_full, 4096]]) }
 const RF_LANYARD: CaseSlot = { label: 'Ask Refreeg on a phone hanging from a lanyard', ratio: '4096 / 4096', src: rf_lanyard_full, srcSet: set([[rf_lanyard_1600, 1600], [rf_lanyard_2800, 2800], [rf_lanyard_full, 4096]]) }
@@ -815,8 +860,20 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
     ],
-    hero: RF_LAUNCH,
+    hero: RF_HERO_LOGO,
     gallery: [
+      { kind: 'full', slot: RF_PEOPLE },
+      { kind: 'full', slot: RF_TYPEFACES },
+      { kind: 'full', slot: RF_PALETTE },
+      { kind: 'full', slot: RF_GRADIENTS },
+      { kind: 'pair', slots: [RF_LANYARD_PHONE, RF_HAT] },
+      { kind: 'full', slot: RF_BED },
+      { kind: 'full', slot: RF_BANNER },
+      { kind: 'pair', slots: [RF_STREET, RF_MARK_WARM] },
+      { kind: 'full', slot: RF_UI },
+      { kind: 'full', slot: RF_ICONS },
+      { kind: 'full', slot: RF_HAND },
+      { kind: 'full', slot: RF_MAIN_FILM },
       /* Only the launch film for now; the plates come back later.
       { kind: 'full', slot: RF_BILLBOARD },
       { kind: 'full', slot: RF_LOGO, inset: true },
@@ -929,4 +986,4 @@ export const IPAY_PARKED = { IPAY_TYPE, IPAY_CN_POSTER, IPAY_TYPE_REEL, IPAY_ONB
 
 /* Parked Refreeg plates (the case study shows only the launch film for now).
    Exported so the build keeps them without placing them on the page. */
-export const RF_PARKED = { RF_BILLBOARD, RF_LOGO, RF_ICON, RF_CARD, RF_WEB, RF_FOLDERS, RF_RECEIPT, RF_TABLET, RF_SUBWAY, RF_SOCIAL, RF_LUNCH, RF_POCKET, RF_SCOOTER, RF_GROCERIES, RF_PLEDGE, RF_TOTE, RF_POSTERS, RF_FAMILY, RF_TYPE, RF_FILM, RF_BEANIE, RF_TOTECOPY, RF_LANYARD }
+export const RF_PARKED = { RF_LAUNCH, RF_BILLBOARD, RF_LOGO, RF_ICON, RF_CARD, RF_WEB, RF_FOLDERS, RF_RECEIPT, RF_TABLET, RF_SUBWAY, RF_SOCIAL, RF_LUNCH, RF_POCKET, RF_SCOOTER, RF_GROCERIES, RF_PLEDGE, RF_TOTE, RF_POSTERS, RF_FAMILY, RF_TYPE, RF_FILM, RF_BEANIE, RF_TOTECOPY, RF_LANYARD }

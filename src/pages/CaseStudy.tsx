@@ -9,6 +9,7 @@ import type { PhoneScreen } from '../components/ipaybtc/ScreenOverlay'
 import { Steam } from '../components/ipaybtc/Steam'
 import { IconGrid, IconTile, KeypadCard, LogoTile, Merch, WallPoster, PhoneBoard, PhonePlate, PostWall, SocialCarousel, TypePoster, TypeSwap, ZoomImg, Onboarding, TypeReel } from '../components/ipaybtc/Scenes'
 import { Chip } from '../components/refreeg/Chip'
+import { RfGradient, RfHandPhone, RfIcons, RfLogo, RfMarkWarm, RfOnBlue, RfPalette, RfType } from '../components/refreeg/Brand'
 import { BrandGradients, ColourCards, GuideStack, MerchReel, MockupBoard, OnboardTap, WebsiteHero } from '../components/ipaybtc/Extras'
 import { GUIDE_PAGES } from '../caseStudies'
 import ipaybtcLogo from '../assets/ipaybtc-logo.svg?raw'
@@ -162,7 +163,23 @@ export function Plate({ slot, eager = false, inset = false, wide = false, gapAft
       style={{ aspectRatio: slot.ratio, marginBottom: gapAfter === 'end' ? '100vh' : gapAfter ? 'clamp(96px, 16vw, 320px)' : undefined }}
     >
       <div className="kora-flare">
-        {slot.art === 'ipaybtc-logo' ? (
+        {slot.art === 'rf-logo' ? (
+          <RfLogo />
+        ) : slot.art === 'rf-type' ? (
+          <RfType />
+        ) : slot.art === 'rf-palette' ? (
+          <RfPalette />
+        ) : slot.art === 'rf-gradient' ? (
+          <RfGradient />
+        ) : slot.art === 'rf-markwarm' ? (
+          <RfMarkWarm />
+        ) : slot.art === 'rf-icons' ? (
+          <RfIcons />
+        ) : slot.art === 'rf-onblue' ? (
+          <RfOnBlue src={slot.src} srcSet={slot.srcSet} label={slot.label} />
+        ) : slot.art === 'rf-hand' ? (
+          <RfHandPhone src={slot.src} srcSet={slot.srcSet} label={slot.label} />
+        ) : slot.art === 'ipaybtc-logo' ? (
           <div
             className="kora-case-art kora-case-art-ipaybtc"
             role="img"
@@ -223,6 +240,12 @@ export function Plate({ slot, eager = false, inset = false, wide = false, gapAft
           <div className="kora-case-frame">{slot.video ? (
             <>
               {slot.sound ? <SoundFilm src={slot.src} poster={slot.poster} label={slot.label} /> : <video src={slot.src} poster={slot.poster} muted loop autoPlay playsInline aria-label={slot.label} />}
+              {slot.caption && (
+                <>
+                  <span className="rf-caption-shade" aria-hidden />
+                  <p className="rf-caption">{slot.caption}</p>
+                </>
+              )}
               {slot.screen && <ScreenOverlay screen={slot.screen} />}
               {slot.top && <img className="kora-case-top" src={slot.top} alt="" aria-hidden />}
               {slot.overlay === 'ipaybtc-card' && (
