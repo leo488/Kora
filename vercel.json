@@ -23,6 +23,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/work/wavebudget/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/work/wavebudget",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
